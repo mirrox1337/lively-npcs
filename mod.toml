@@ -1,0 +1,6 @@
+name = "Lively NPCs"
+version = "1.5.0"
+author = "mirrox1337"
+description = "Busier streets and traffic that follow the time of day, drivers with a character of their own, people who notice you or give up at gunpoint, and how hard and how well NPCs hit."
+library = "liblively_npcs.so"
+enabled = true
