@@ -87,6 +87,33 @@ cargo build --release
 Close the game, put `mod.toml` and `target/release/liblively_npcs.so` in `~/.local/share/PengVIn/mods/lively-npcs/` and
 start it again. The log is `~/.local/share/PengVIn/mods/.pengvin/logs/lively-npcs.log`.
 
+## VISE (Luau) version, for Windows and Vodka
+
+The same mod as one Luau script for [VISE](https://github.com/letilav0/VISE): `vise/scripts/lively_npcs.luau`. Same rules,
+same defaults; it needs no ViceHook. The same file works on Windows and on Linux. It needs VISE 0.4.0 or later with its
+`scripts/lib/menu_bridge.luau`.
+
+1. Copy `lively_npcs.luau` into VISE's `scripts` folder beside the game (for Vodka: beside `vodka.exe`), so that you get
+   `scripts/lively_npcs.luau`. VISE picks it up without a restart.
+2. In the game: VISE menu (F4) → Extensions & Custom Menus → Lively NPCs. A setting with options steps to the next one each
+   time you press it; the others are switches.
+
+Run only one version of Lively NPCs at a time. To remove it, delete the file.
+
+What differs from the PengVIn version: VISE does not tell a script where the game lies in memory, so this one cannot see that
+the game itself asked for another number of people, as a mission may. Outside cutscenes your setting counts then. Room for
+more vehicles is asked for once, so a limit the game sets later stands, until a cutscene ends or you change the settings.
+
+State: **not yet tried in the game.** It passes its test on a made-up street with VISE's own `menu_bridge.luau`, VISE's
+static checker finds nothing wrong, and VISE 1.1.0's offline test host (`vise-mod-test`) loads and runs it. Tests, from the
+`vise` folder:
+
+```bash
+sh tests/run.sh <VISE>/scripts/lib
+```
+
+`tests/host.test.luau` is for `vise-manage test`: put it in a `tests` folder beside a copy of the script.
+
 ## Credits and licence
 
 Facts only, no code: native ids come from PengVIn's native catalogue and ViceHook's native table for this title. Villain
